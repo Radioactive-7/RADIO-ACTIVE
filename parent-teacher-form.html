@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Teacher Association Form</title>
+    <link rel="stylesheet" href="/Radio-active-forms/css/styles.css">
+</head>
+<body>
+    <div class="main">
+        <h1>Parent Teacher Association</h1>
+        <form action="/api/parent-teacher-submission" method="POST">
+
+            <!-- Student Information -->
+            <fieldset class="info-container">
+                <legend>Student Information</legend>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="E.g. Peter Griffin" required>
+
+                <label for="registration-number">Registration Number:</label>
+                <input type="text" id="registration-number" name="registration-number" placeholder="E.g. 12345BDA" required>
+            </fieldset>
+
+            <!-- Parent/Guardian Information -->
+            <fieldset>
+                <legend>Parent/Guardian Information</legend>
+                <label for="parent-information">Full Name:</label>
+                <input type="text" id="parent-information" name="parent-information" placeholder="E.g. Nancy Griffin" required>
+            </fieldset>
+
+            <!-- Contact Method -->
+            <fieldset aria-label="Preferred Contact Method">
+                <legend>Preferred Contact Method</legend>
+
+                <!-- Email option -->
+                <div class="radio-option">
+                    <input type="radio" id="email" name="contact-method" value="email" required>
+                    <label for="email">Email</label>
+                    <input type="email" id="email-input" name="email-input" placeholder="Enter your email" 
+                           class="conditional-input" aria-describedby="email-help">
+                    <small id="email-help">Fill this only if you selected Email as your contact method.</small>
+                </div>
+
+                <!-- Phone option -->
+                <div class="radio-option">
+                    <input type="radio" id="phone" name="contact-method" value="phone">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone-input" name="phone-input" placeholder="Enter your phone number" 
+                           class="conditional-input" aria-describedby="phone-help">
+                    <small id="phone-help">Fill this only if you selected Phone as your contact method.</small>
+                </div>
+            </fieldset>
+
+            <!-- First timer -->
+            <fieldset aria-label="First-time attendee selection">
+                <legend>Is this your first PTA meeting?</legend>
+                <div class="radio-option">
+                    <input type="radio" id="yes-option" name="first-timer" value="yes" required>
+                    <label for="yes-option">Yes</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" id="no-option" name="first-timer" value="no">
+                    <label for="no-option">No</label>
+                </div>
+            </fieldset>
+
+            <!-- Additional Notes -->
+            <fieldset aria-label="comments/concerns">
+                <legend>Additional Notes</legend>
+                <div class="notes">
+                    <label for="comments">Any concerns or topics you'd like to discuss</label>
+                    <textarea id="comments" name="comments" rows="4" aria-describedby="comments-help"></textarea>
+                    <small id="comments-help">Optional: share any concerns or topics for discussion.</small>
+                </div>
+            </fieldset>
+
+            <button class="submit-btn" type="submit">Submit Form</button>
+        </form>
+    </div>
+</body>
+</html>

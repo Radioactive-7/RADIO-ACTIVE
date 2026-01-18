@@ -1,0 +1,191 @@
+/* Box sizing reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    background-color: midnightblue;
+    color: whitesmoke;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    text-decoration: underline solid white 1px;
+    text-underline-offset: 5px;
+    margin-bottom: 1rem;
+}
+
+/* Main form container */
+.main {
+    background-color: rgba(255,255,255,0.06);
+    padding: 1.5rem;
+    max-width: 1000px;
+    width: 95%;
+    margin: 20px auto;
+    box-shadow: 0 0 5px white;
+    border-radius: 0.5rem;
+}
+
+/* Fieldsets */
+fieldset {
+    border: 1px solid gray;
+    border-radius: 0.3rem;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Legend */
+fieldset legend {
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 0 0.4rem;
+}
+
+/* Student info container */
+.info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* Text inputs (except radio) */
+input:not([type="radio"]), textarea {
+    width: 60%;
+    max-width: 100%;
+    padding: 0.4rem;
+    font-size: 1rem;
+    border-radius: 0.2rem;
+    border: 1px solid #ccc;
+    background-color: white;
+    color: black;
+}
+
+/* Textarea full width */
+textarea {
+    width: 100%;
+    resize: vertical; /* allow vertical resize only */
+}
+
+/* Helper text (aria-describedby targets) */
+small {
+    display: block;
+    font-size: 0.85rem;
+    color: #ddd; /* lighter than main text */
+    margin-top: 0.25rem;
+}
+
+/* Radio buttons container */
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap; /* responsive for small screens */
+    position: relative; /* for inner dot positioning */
+}
+
+/* Custom radios */
+.radio-option input[type="radio"] {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid whitesmoke;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.6s ease;
+    background-color: transparent;
+}
+
+/* Inner dot */
+.radio-option input[type="radio"]::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: green;
+    transition: transform 0.6s ease;
+}
+
+/* Checked state: dot & subtle glow */
+.radio-option input[type="radio"]:checked {
+    border-color: lightgreen;
+    box-shadow: 0 0 4px mediumspringgreen;
+}
+
+.radio-option input[type="radio"]:checked::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Hover effect */
+.radio-option input[type="radio"]:hover {
+    transform: scale(1.1);
+}
+
+/* Conditional Email and Phone inputs */
+.conditional-input {
+    display: none;
+    margin-left: 0.5rem;
+    padding: 0.3rem;
+    border-radius: 0.2rem;
+    border: 1px solid linen;
+    width: 60%;
+    max-width: 100%;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Show Email input when Email radio is checked */
+.radio-option input[type="radio"]#email:checked + label + .conditional-input {
+    display: inline-block;
+    opacity: 1;
+}
+
+/* Show Phone input when Phone radio is checked */
+.radio-option input[type="radio"]#phone:checked + label + .conditional-input {
+    display: inline-block;
+    opacity: 1;
+}
+
+/* Notes container */
+.notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Submit button */
+.submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    background-color: dodgerblue;
+    color: white;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    min-height: 44px; /* touch-friendly */
+}
+
+.submit-btn:hover {
+    background-color: green;
+    transform: scale(1.02);
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 600px) {
+    input:not([type="radio"]), .conditional-input {
+        width: 100%;
+    }
+}
